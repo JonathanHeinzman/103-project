@@ -83,7 +83,7 @@ struct StudentView: View {
                         sorted.toggle()
                     }
                     .padding(0)
-                    .background(Color.blue)
+                    .background(Color.blue.opacity(0.8))
                     .foregroundColor(.white)
                     .cornerRadius(10)
                 }
