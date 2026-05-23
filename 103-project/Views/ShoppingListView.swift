@@ -12,7 +12,8 @@ struct ShoppingListView: View {
     @State private var shoppingList: [String] = ["Eggs", "Bacon", "Bread", "Milk"]
     @State private var newItem: String = ""
     
-    
+    // Show or not the aler -> Default: false (do not show)
+    @State private var showAlert: Bool = false
     
     var body: some View {
         NavigationStack {
@@ -66,6 +67,12 @@ struct ShoppingListView: View {
                 }
                 
             }// END: toolbar
+            
+            .alert("Error", isPresented: $showAlert) {
+                Button("Got it!", role: .cancel){}
+            } message: {
+                Text("You can't add an empty item or an item that already exists in the list")
+            }
         } // END: NavigationStack
     } // END: body
     func addItem(){
@@ -73,7 +80,13 @@ struct ShoppingListView: View {
         let trimmedItem = newItem.trimmingCharacters(in: .whitespaces)
         
         // 1. Must not be empty
-        guard !trimmedItem.isEmpty else { return }
+        guard !trimmedItem.isEmpty else {
+            // Show the alert
+            showAlert = true
+            
+            // Exit
+            return
+        }
         
         // 2. Must be unique
         guard !shoppingList.contains(where:{ $0.lowercased() == trimmedItem.lowercased() }) else { return }

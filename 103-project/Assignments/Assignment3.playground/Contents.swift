@@ -24,7 +24,7 @@ class Student {
     }
 }
 
-// Create Students
+// Students
 let student1 = Student(name: "Harper", age: 20, grades: [82, 90, 78])
 let student2 = Student(name: "JJ", age: 21, grades: [94, 88, 92])
 let student3 = Student(name: "Stella", age: 19, grades: [74, 70, 80])
